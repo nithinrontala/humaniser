@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+nltk
+spacy
+torch
+transformers
+textblob
+pydantic
+python-dotenv
+sentencepiece
+sacremoses
