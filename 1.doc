@@ -1,0 +1,78 @@
+# Humaniser Optiso API Documentation
+
+**Base URL:**  
+http://51.20.8.89:8000
+
+**Interactive Docs:**  
+- Swagger UI: http://51.20.8.89:8000/docs
+- ReDoc: http://51.20.8.89:8000/redoc
+
+---
+
+## Endpoints
+
+### 1. `/humanise` (POST)
+Humanises input text using advanced NLP and grammar correction.
+
+**Headers:**  
+- `x-api-key`: API key (default: `humaniser_optsio`)
+
+**Request Body:**
+```json
+{
+  "text": "Your input text here"
+}
+```
+
+**Response:**
+```json
+{
+  "humanised_text": "Humanised output text"
+}
+```
+
+**Example cURL:**
+```sh
+curl -X POST "http://51.20.8.89:8000/humanise" \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: humaniser_optsio" \
+  -d '{"text": "Your input text here"}'
+```
+
+---
+
+### 2. `/docs` (GET)
+- Interactive Swagger UI for API documentation.
+
+### 3. `/redoc` (GET)
+- Alternative API documentation (ReDoc).
+
+---
+
+## Security
+
+- The `/humanise` endpoint requires an API key in the header:  
+  `x-api-key: humaniser_optsio` (or your configured key).
+
+---
+
+## Example Usage
+
+**Request:**
+```json
+POST /humanise
+Headers:
+  x-api-key: humaniser_optsio
+Body:
+  {
+    "text": "This is a sample sentence to humanise."
+  }
+```
+
+**Response:**
+```json
+{
+  "humanised_text": "Humanised version of your input."
+}
+```
+

@@ -133,7 +133,7 @@ from fastapi import Security
 
 humaniser_optiso = FastAPI(
     title="Humaniser Optiso API",
-    docs_url="/",
+    docs_url="/docs",
     redoc_url="/redoc",
     openapi_url="/openapi.json"
 )
