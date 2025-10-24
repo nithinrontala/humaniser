@@ -130,6 +130,7 @@ humaniser_optiso = FastAPI(title="Humaniser Optiso API")
 
 from fastapi.security.api_key import APIKeyHeader
 from fastapi import Security
+from fastapi.middleware.cors import CORSMiddleware
 
 humaniser_optiso = FastAPI(
     title="Humaniser Optiso API",
@@ -137,11 +138,35 @@ humaniser_optiso = FastAPI(
     redoc_url="/redoc",
     openapi_url="/openapi.json"
 )
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+humaniser_optiso.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 API_KEY = os.environ.get("API_KEY", "humaniser_optsio")
 api_key_header = APIKeyHeader(name="x-api-key", auto_error=False)
 
+
 class InputText(BaseModel):
     text: str
+
+# Health check endpoint
+@humaniser_optiso.get("/health")
+async def health_check():
+    """Health check endpoint for monitoring and load balancers."""
+    return {"status": "ok"}
+
+# Root welcome endpoint
+@humaniser_optiso.get("/")
+async def root():
+    """Root endpoint with a welcome message."""
+    return {"message": "Welcome to the Humaniser Optiso API!"}
 
 
 
