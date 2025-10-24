@@ -1,78 +1,48 @@
-# Humaniser Optiso API Documentation
+ Humaniser Optiso API Documentation
 
-**Base URL:**  
-http://51.20.8.89:8000
+Base URL:  
+http://13.48.45.54:8000/docs
 
-**Interactive Docs:**  
-- Swagger UI: http://51.20.8.89:8000/docs
-- ReDoc: http://51.20.8.89:8000/redoc
+Interactive Docs:  
+ Swagger UI: http://13.48.45.54:8000/docs
+ ReDoc: http://13.48.45.54:8000/redoc
 
----
+ Endpoints
 
-## Endpoints
-
-### 1. `/humanise` (POST)
+ 1. /humanise (POST)
 Humanises input text using advanced NLP and grammar correction.
 
-**Headers:**  
-- `x-api-key`: API key (default: `humaniser_optsio`)
+Headers:  
+ xapikey: API key (default: humaniser_optsio)
 
-**Request Body:**
-```json
+Request Body:
+json
 {
   "text": "Your input text here"
 }
-```
 
-**Response:**
-```json
+
+Response:
+json
 {
   "humanised_text": "Humanised output text"
 }
-```
 
-**Example cURL:**
-```sh
-curl -X POST "http://51.20.8.89:8000/humanise" \
-  -H "Content-Type: application/json" \
-  -H "x-api-key: humaniser_optsio" \
-  -d '{"text": "Your input text here"}'
-```
 
----
+ 2. /docs (GET)
+ Interactive Swagger UI for API documentation.
 
-### 2. `/docs` (GET)
-- Interactive Swagger UI for API documentation.
+ 3. /redoc (GET)
+ Alternative API documentation (ReDoc).
+4. /health
+Shows the health of the model
 
-### 3. `/redoc` (GET)
-- Alternative API documentation (ReDoc).
 
----
 
-## Security
-
-- The `/humanise` endpoint requires an API key in the header:  
-  `x-api-key: humaniser_optsio` (or your configured key).
-
----
-
-## Example Usage
-
-**Request:**
-```json
-POST /humanise
-Headers:
-  x-api-key: humaniser_optsio
-Body:
-  {
-    "text": "This is a sample sentence to humanise."
-  }
-```
-
-**Response:**
-```json
-{
-  "humanised_text": "Humanised version of your input."
-}
-```
-
+Security & CORS
+The /humanise endpoint requires an API key in the header:
+x-api-key: humaniser_optsio.
+CORS is enabled for:
+http://localhost:3000
+http://127.0.0.1:3000
+The frontend can make requests to any endpoint from these origins.
